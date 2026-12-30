@@ -1,0 +1,32 @@
+# Roadmap
+
+- [x] Phone app: map, events, catches, BaitBucks, fish guide, profiles, wallet, stickers
+- [x] BaitBucks private to its owner; "still in development" note in the wallet
+- [x] Catches must be approved by the event host before they count
+- [x] Reports of approved fake catches emailed to the owner; owner chooses a ban (24h, 1 week, 1 month, 2 months, 1 year, permanent)
+- [x] Host disclaimer to accept before hosting
+- [x] Profile statistics: fish caught, total kilograms, tournaments
+- [x] Saltwater and freshwater fisherman stickers (10 tournaments each)
+- [x] Three leaderboards in the same tab with a filter: Tournament wins, Heaviest catch, Fish caught
+- [x] Map: dragging, wheel zoom and pinning work in the preview
+- [x] Map: press and hold a place to host an event there
+- [x] Review completed scan; close confirmed report attribution, suspension, role privacy and weight-proof access gaps
+- [x] Host self-approval rule — owner confirmed hosts approve their own catches
+- [x] Verify the four saved security fixes against live policies and timestamp triggers; mark those findings fixed
+- [ ] Deep security review covering the latest saved version — the completed scan predates the latest fixes and rename
+- [ ] Android app file — the user presses Install with the project open on their Android phone
+- [x] Rename the app to BaitBounty and the currency to BaitBucks everywhere, logo text included
+- [x] Language picker at the top (PT, ES, IT, FR, EN, ZH, RU, UK, AR) and translated screens
+- [x] Admin tab, visible only to admins and moderators (moderators review reports and suspend, cannot change roles)
+- [x] User ID shown on each person's own profile
+- [x] Logo: the owner's uploaded vintage logo with the fish changed to a bass, transparent background; used as the app icon
+- [x] Invite button on the Profile tab with a QR code and share button, leading to the BaitBounty invite page (/invite)
+- [x] Project put live so the invite page opens for everyone (publish requested 29 Dec 15:3x UTC, address baitcoin-catch-club.lovable.app — the address still holds the old name; rename waits on the owner)
+- [ ] Invite page: add the real store or test links in src/lib/invite.ts — waits on the owner uploading the app to Google Play / the App Store
+- [x] Read the finished deep security check; fixed photo swapping and backdated catches, reports and host-rule acceptance
+- [x] Read the deep security check finished 29 Dec 15:20 UTC: four confirmed fixes cleared; five findings remain (two host self-approval findings, event settlement, two evidence-link lifetime warnings)
+- [ ] Try the Admin tab and the ID on the profile while signed in — the phone preview could not be signed in from the sandbox; the owner tries it on the phone
+- [x] Map: names of oceans, lakes and rivers shown over the satellite picture (Esri name layer; also shows towns and borders, small ponds and streams are often unnamed, no names at the two closest zoom levels)
+- [x] Fish Guide: translate the fish knowledge and the fish names (in the guide and on the species tags when hosting) into all nine languages (asked 29 Dec 15:48-15:49 UTC)
+- [ ] Store screenshots: App Store set in expo/assets/app-store/ (1290x2796) and Google Play set in expo/assets/play/ (1080x1920), each a different screen (asked 29 Dec 15:58 UTC)
+- [ ] More App Store screenshots, each a screen the saved ones don't show yet (asked seven times, 29 Dec 15:58-16:00 UTC) — the App Store set becomes ten, the store limit

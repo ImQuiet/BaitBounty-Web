@@ -1,0 +1,35 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "BaitBounty: Fishing Events",
+        "subtitle": "Log Catches, Join Tournaments",
+        "description": "Turn every day on the water into a friendly competition.\n\nBaitBounty brings anglers together around fishing events. Browse upcoming events, join one with a tap, or create your own and invite your fishing buddies with a shareable invite code.\n\nLog your catches as they happen. Add a photo, record the details, and build a personal history of your best fish. Check out other anglers' profiles to see what they have been reeling in.\n\nKeep track of your standing with a built-in wallet for your event activity, and get notifications so you never miss the start of an event.\n\nNeed a hand? The in-app guide walks you through getting started, and you can customize your profile so fellow anglers know who you are.\n\nWhat you can do:\n- Discover and join fishing events\n- Create your own event and invite others\n- Log catches with photos\n- Browse fish and angler profiles\n- Manage your wallet\n- Get event notifications\n- Report problems directly in the app\n\nGrab your rod and get started with BaitBounty.",
+        "keywords": [
+          "angler",
+          "catch",
+          "bass",
+          "lure",
+          "competition",
+          "contest",
+          "fish",
+          "trophy",
+          "leaderboard",
+          "lake",
+          "boat"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "BaitBounty: Fishing Events",
+        "shortDescription": "Join fishing tournaments, log catches with photos, and invite your angler friend",
+        "fullDescription": "BaitBounty is a fishing app built for anglers who like a little competition. Find events, join with a tap, and keep a record of every catch you land.\n\nJoin or host fishing events\nBrowse the events tab to find tournaments and meetups near your favorite waters. Prefer to run your own? Create an event, set it up, and share an invite with friends so they can join in. Invitations make it simple to get a whole group on the same page.\n\nLog every catch\nWhen a fish hits the line, record it in the catch log. Attach a photo, save the details, and look back later on your best days. Each fish has its own detail page, so your results stay organized instead of getting lost in your camera roll.\n\nFollow other anglers\nOpen an angler profile to see what other people have caught and how they are doing in shared events. Customize your own profile with a photo so the community knows who is behind the catch.\n\nWallet and notifications\nA wallet screen helps you keep track of your event activity in one place. Notifications let you know when something important happens, so you can be ready on the water.\n\nHelp when you need it\nA built-in guide explains how everything works, which makes getting started easy even if you have never joined a tournament. If something looks wrong, you can send a report from inside the app. Privacy information is available in the app too.\n\nWhether you fish from a boat, a dock, or the bank, this app gives your time outdoors a bit more fun. Download it, gather your crew, and see who lands the biggest fish."
+      }
+    }
+  }
+}

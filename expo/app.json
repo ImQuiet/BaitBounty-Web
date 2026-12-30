@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "name": "BaitBounty",
+    "slug": "p70d02789faf744fea055a6185b63f794",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "p70d02789faf744fea055a6185b63f794",
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
+    "ios": {
+      "supportsTablet": false,
+      "requireFullScreen": true,
+      "bundleIdentifier": "app.p70d02789faf744fea055a6185b63f794"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "./plugins/lovable-android-min-sdk",
+      "expo-router",
+      "expo-asset",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-image",
+      "expo-font",
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "BaitBounty opens your photo library so you can attach a picture of your catch and its weight reading to an event.",
+          "cameraPermission": "BaitBounty uses the camera so you can photograph your catch and the scale reading for an event.",
+          "microphonePermission": false
+        }
+      ]
+    ],
+    "android": {
+      "package": "app.p70d02789faf744fea055a6185b63f794"
+    }
+  }
+}

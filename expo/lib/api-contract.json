@@ -1,0 +1,2997 @@
+{
+  "apiVersion": 1,
+  "unknownEnumValue": "__unknown__",
+  "operations": [
+    {
+      "name": "blockUser",
+      "method": "POST",
+      "path": "/api/public/blocks",
+      "file": "src/routes/api/public/blocks.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "userId"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "blocked": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "blocked"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "changeAccount",
+      "method": "POST",
+      "path": "/api/public/admin/accounts",
+      "file": "src/routes/api/public/admin.accounts.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "role",
+              "suspend",
+              "lift"
+            ]
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "moderator",
+              "admin"
+            ]
+          },
+          "duration": {
+            "type": "string",
+            "enum": [
+              "24h",
+              "1w",
+              "1m",
+              "2m",
+              "1y",
+              "permanent"
+            ]
+          }
+        },
+        "required": [
+          "userId",
+          "action"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "object",
+            "properties": {
+              "userId": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "userCode": {
+                "type": "string"
+              },
+              "displayName": {
+                "type": "string"
+              },
+              "countryCode": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "user",
+                  "moderator",
+                  "admin"
+                ]
+              },
+              "isCreator": {
+                "type": "boolean"
+              },
+              "isMe": {
+                "type": "boolean"
+              },
+              "canSuspend": {
+                "type": "boolean"
+              },
+              "canSetRoles": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "user",
+                    "moderator",
+                    "admin"
+                  ]
+                }
+              },
+              "suspension": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "until": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "until"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "stats": {
+                "type": "object",
+                "properties": {
+                  "catches": {
+                    "type": "number"
+                  },
+                  "totalKg": {
+                    "type": "number"
+                  },
+                  "tournaments": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "catches",
+                  "totalKg",
+                  "tournaments"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "userId",
+              "userCode",
+              "displayName",
+              "countryCode",
+              "role",
+              "isCreator",
+              "isMe",
+              "canSuspend",
+              "canSetRoles",
+              "suspension",
+              "stats"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "account"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "createEvent",
+      "method": "POST",
+      "path": "/api/public/events",
+      "file": "src/routes/api/public/events.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 80
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "locationName": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "latitude": {
+            "type": "number",
+            "minimum": -85,
+            "maximum": 85
+          },
+          "longitude": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "durationDays": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 365
+          },
+          "anySpecies": {
+            "type": "boolean"
+          },
+          "speciesIds": {
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          "hostName": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "global",
+              "country",
+              "region",
+              "spot"
+            ]
+          },
+          "countryCode": {
+            "type": "string",
+            "pattern": "^([A-Z]{2})?$"
+          },
+          "regionName": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "water": {
+            "type": "string",
+            "enum": [
+              "any",
+              "freshwater",
+              "saltwater"
+            ]
+          },
+          "acceptedHostRules": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "title",
+          "description",
+          "locationName",
+          "latitude",
+          "longitude",
+          "durationDays",
+          "anySpecies",
+          "speciesIds",
+          "acceptedHostRules"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "locationName": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "anySpecies": {
+            "type": "boolean"
+          },
+          "hostId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "hostName": {
+            "type": "string"
+          },
+          "participantCount": {
+            "type": "number"
+          },
+          "prizePool": {
+            "type": "number"
+          },
+          "joined": {
+            "type": "boolean"
+          },
+          "ended": {
+            "type": "boolean"
+          },
+          "species": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "global",
+              "country",
+              "region",
+              "spot"
+            ]
+          },
+          "countryCode": {
+            "type": "string"
+          },
+          "regionName": {
+            "type": "string"
+          },
+          "water": {
+            "type": "string",
+            "enum": [
+              "any",
+              "freshwater",
+              "saltwater"
+            ]
+          },
+          "durationDays": {
+            "type": "number"
+          },
+          "started": {
+            "type": "boolean"
+          },
+          "anglersNeeded": {
+            "type": "number"
+          },
+          "settled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "description",
+          "locationName",
+          "latitude",
+          "longitude",
+          "startsAt",
+          "endsAt",
+          "anySpecies",
+          "hostId",
+          "hostName",
+          "participantCount",
+          "prizePool",
+          "joined",
+          "ended",
+          "species",
+          "scope",
+          "countryCode",
+          "regionName",
+          "water",
+          "durationDays",
+          "started",
+          "anglersNeeded",
+          "settled"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "decideReport",
+      "method": "POST",
+      "path": "/api/public/moderation/reports",
+      "file": "src/routes/api/public/moderation.reports.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "reportId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "target": {
+            "type": "string",
+            "enum": [
+              "host",
+              "angler",
+              "both",
+              "none"
+            ]
+          },
+          "duration": {
+            "type": "string",
+            "enum": [
+              "24h",
+              "1w",
+              "1m",
+              "2m",
+              "1y",
+              "permanent"
+            ]
+          }
+        },
+        "required": [
+          "reportId",
+          "target"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "bans": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "bans"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "findAccount",
+      "method": "GET",
+      "path": "/api/public/admin/accounts",
+      "file": "src/routes/api/public/admin.accounts.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          }
+        },
+        "required": [
+          "code"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "account": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "userId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "userCode": {
+                    "type": "string"
+                  },
+                  "displayName": {
+                    "type": "string"
+                  },
+                  "countryCode": {
+                    "type": "string"
+                  },
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "user",
+                      "moderator",
+                      "admin"
+                    ]
+                  },
+                  "isCreator": {
+                    "type": "boolean"
+                  },
+                  "isMe": {
+                    "type": "boolean"
+                  },
+                  "canSuspend": {
+                    "type": "boolean"
+                  },
+                  "canSetRoles": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "user",
+                        "moderator",
+                        "admin"
+                      ]
+                    }
+                  },
+                  "suspension": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "until": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "until"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "stats": {
+                    "type": "object",
+                    "properties": {
+                      "catches": {
+                        "type": "number"
+                      },
+                      "totalKg": {
+                        "type": "number"
+                      },
+                      "tournaments": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "catches",
+                      "totalKg",
+                      "tournaments"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "userId",
+                  "userCode",
+                  "displayName",
+                  "countryCode",
+                  "role",
+                  "isCreator",
+                  "isMe",
+                  "canSuspend",
+                  "canSetRoles",
+                  "suspension",
+                  "stats"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "account"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getAdminOverview",
+      "method": "GET",
+      "path": "/api/public/admin/overview",
+      "file": "src/routes/api/public/admin.overview.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "openReports": {
+            "type": "number"
+          },
+          "staff": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "userId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "userCode": {
+                  "type": "string"
+                },
+                "displayName": {
+                  "type": "string"
+                },
+                "countryCode": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "user",
+                    "moderator",
+                    "admin"
+                  ]
+                },
+                "isCreator": {
+                  "type": "boolean"
+                },
+                "isMe": {
+                  "type": "boolean"
+                },
+                "canSuspend": {
+                  "type": "boolean"
+                },
+                "canSetRoles": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "user",
+                      "moderator",
+                      "admin"
+                    ]
+                  }
+                },
+                "suspension": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "until": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "until"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "stats": {
+                  "type": "object",
+                  "properties": {
+                    "catches": {
+                      "type": "number"
+                    },
+                    "totalKg": {
+                      "type": "number"
+                    },
+                    "tournaments": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "catches",
+                    "totalKg",
+                    "tournaments"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "userId",
+                "userCode",
+                "displayName",
+                "countryCode",
+                "role",
+                "isCreator",
+                "isMe",
+                "canSuspend",
+                "canSetRoles",
+                "suspension",
+                "stats"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "openReports",
+          "staff"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getEvent",
+      "method": "GET",
+      "path": "/api/public/events/$id",
+      "file": "src/routes/api/public/events.$id.ts",
+      "public": true,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "event": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "title": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "locationName": {
+                "type": "string"
+              },
+              "latitude": {
+                "type": "number"
+              },
+              "longitude": {
+                "type": "number"
+              },
+              "startsAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              },
+              "endsAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              },
+              "anySpecies": {
+                "type": "boolean"
+              },
+              "hostId": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "hostName": {
+                "type": "string"
+              },
+              "participantCount": {
+                "type": "number"
+              },
+              "prizePool": {
+                "type": "number"
+              },
+              "joined": {
+                "type": "boolean"
+              },
+              "ended": {
+                "type": "boolean"
+              },
+              "species": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "scope": {
+                "type": "string",
+                "enum": [
+                  "global",
+                  "country",
+                  "region",
+                  "spot"
+                ]
+              },
+              "countryCode": {
+                "type": "string"
+              },
+              "regionName": {
+                "type": "string"
+              },
+              "water": {
+                "type": "string",
+                "enum": [
+                  "any",
+                  "freshwater",
+                  "saltwater"
+                ]
+              },
+              "durationDays": {
+                "type": "number"
+              },
+              "started": {
+                "type": "boolean"
+              },
+              "anglersNeeded": {
+                "type": "number"
+              },
+              "settled": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "description",
+              "locationName",
+              "latitude",
+              "longitude",
+              "startsAt",
+              "endsAt",
+              "anySpecies",
+              "hostId",
+              "hostName",
+              "participantCount",
+              "prizePool",
+              "joined",
+              "ended",
+              "species",
+              "scope",
+              "countryCode",
+              "regionName",
+              "water",
+              "durationDays",
+              "started",
+              "anglersNeeded",
+              "settled"
+            ],
+            "additionalProperties": false
+          },
+          "longest": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "catchId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "userId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "userName": {
+                  "type": "string"
+                },
+                "avatarUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "speciesName": {
+                  "type": "string"
+                },
+                "lengthCm": {
+                  "type": "number"
+                },
+                "weightKg": {
+                  "type": "number"
+                },
+                "photoUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "proofUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "caughtAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "prize": {
+                  "type": "number"
+                },
+                "mine": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "catchId",
+                "userId",
+                "userName",
+                "avatarUrl",
+                "speciesName",
+                "lengthCm",
+                "weightKg",
+                "photoUrl",
+                "proofUrl",
+                "caughtAt",
+                "prize",
+                "mine"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "heaviest": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "catchId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "userId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "userName": {
+                  "type": "string"
+                },
+                "avatarUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "speciesName": {
+                  "type": "string"
+                },
+                "lengthCm": {
+                  "type": "number"
+                },
+                "weightKg": {
+                  "type": "number"
+                },
+                "photoUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "proofUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "caughtAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "prize": {
+                  "type": "number"
+                },
+                "mine": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "catchId",
+                "userId",
+                "userName",
+                "avatarUrl",
+                "speciesName",
+                "lengthCm",
+                "weightKg",
+                "photoUrl",
+                "proofUrl",
+                "caughtAt",
+                "prize",
+                "mine"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "catchCount": {
+            "type": "number"
+          },
+          "isHost": {
+            "type": "boolean"
+          },
+          "reviewQueue": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "catchId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "userId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "userName": {
+                  "type": "string"
+                },
+                "avatarUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "speciesName": {
+                  "type": "string"
+                },
+                "lengthCm": {
+                  "type": "number"
+                },
+                "weightKg": {
+                  "type": "number"
+                },
+                "photoUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "proofUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "caughtAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "prize": {
+                  "type": "number"
+                },
+                "mine": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "catchId",
+                "userId",
+                "userName",
+                "avatarUrl",
+                "speciesName",
+                "lengthCm",
+                "weightKg",
+                "photoUrl",
+                "proofUrl",
+                "caughtAt",
+                "prize",
+                "mine"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "myWaiting": {
+            "type": "number"
+          },
+          "myRejected": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "event",
+          "longest",
+          "heaviest",
+          "catchCount",
+          "isHost",
+          "reviewQueue",
+          "myWaiting",
+          "myRejected"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getLeaderboard",
+      "method": "GET",
+      "path": "/api/public/leaderboard",
+      "file": "src/routes/api/public/leaderboard.ts",
+      "public": true,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "countryCode": {
+            "type": "string",
+            "pattern": "^([A-Z]{2})?$"
+          },
+          "board": {
+            "type": "string",
+            "enum": [
+              "wins",
+              "heaviest",
+              "catches"
+            ]
+          }
+        }
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "anglers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "number"
+                },
+                "userId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "userName": {
+                  "type": "string"
+                },
+                "avatarUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "countryCode": {
+                  "type": "string"
+                },
+                "wins": {
+                  "type": "number"
+                },
+                "bestWeightKg": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "catchCount": {
+                  "type": "number"
+                },
+                "mine": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "rank",
+                "userId",
+                "userName",
+                "avatarUrl",
+                "countryCode",
+                "wins",
+                "bestWeightKg",
+                "catchCount",
+                "mine"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "anglers"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getMyProfile",
+      "method": "GET",
+      "path": "/api/public/profile",
+      "file": "src/routes/api/public/profile.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "fallbackName": {
+            "type": "string",
+            "maxLength": 80
+          }
+        }
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "about": {
+            "type": "string"
+          },
+          "favoriteSpots": {
+            "type": "string"
+          },
+          "favoriteFish": {
+            "type": "string"
+          },
+          "equipment": {
+            "type": "string"
+          },
+          "sponsors": {
+            "type": "string"
+          },
+          "eventsJoined": {
+            "type": "number"
+          },
+          "isMe": {
+            "type": "boolean"
+          },
+          "isAdmin": {
+            "type": "boolean"
+          },
+          "staffRole": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "admin",
+                  "moderator"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "userCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "suspension": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "until": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "until"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stats": {
+            "type": "object",
+            "properties": {
+              "catches": {
+                "type": "number"
+              },
+              "totalKg": {
+                "type": "number"
+              },
+              "tournaments": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "catches",
+              "totalKg",
+              "tournaments"
+            ],
+            "additionalProperties": false
+          },
+          "blocked": {
+            "type": "boolean"
+          },
+          "countryCode": {
+            "type": "string"
+          },
+          "stickers": {
+            "type": "object",
+            "properties": {
+              "gold": {
+                "type": "number"
+              },
+              "silver": {
+                "type": "number"
+              },
+              "bronze": {
+                "type": "number"
+              },
+              "diamond": {
+                "type": "number"
+              },
+              "saltwater": {
+                "type": "number"
+              },
+              "freshwater": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "gold",
+              "silver",
+              "bronze",
+              "diamond",
+              "saltwater",
+              "freshwater"
+            ],
+            "additionalProperties": false
+          },
+          "bestCatch": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "speciesName": {
+                    "type": "string"
+                  },
+                  "lengthCm": {
+                    "type": "number"
+                  },
+                  "weightKg": {
+                    "type": "number"
+                  },
+                  "photoUrl": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "eventTitle": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "speciesName",
+                  "lengthCm",
+                  "weightKg",
+                  "photoUrl",
+                  "eventTitle"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "userId",
+          "displayName",
+          "avatarUrl",
+          "about",
+          "favoriteSpots",
+          "favoriteFish",
+          "equipment",
+          "sponsors",
+          "eventsJoined",
+          "isMe",
+          "isAdmin",
+          "staffRole",
+          "userCode",
+          "suspension",
+          "stats",
+          "blocked",
+          "countryCode",
+          "stickers",
+          "bestCatch"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getProfile",
+      "method": "GET",
+      "path": "/api/public/profiles/$id",
+      "file": "src/routes/api/public/profiles.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "about": {
+            "type": "string"
+          },
+          "favoriteSpots": {
+            "type": "string"
+          },
+          "favoriteFish": {
+            "type": "string"
+          },
+          "equipment": {
+            "type": "string"
+          },
+          "sponsors": {
+            "type": "string"
+          },
+          "eventsJoined": {
+            "type": "number"
+          },
+          "isMe": {
+            "type": "boolean"
+          },
+          "isAdmin": {
+            "type": "boolean"
+          },
+          "staffRole": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "admin",
+                  "moderator"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "userCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "suspension": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "until": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "until"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stats": {
+            "type": "object",
+            "properties": {
+              "catches": {
+                "type": "number"
+              },
+              "totalKg": {
+                "type": "number"
+              },
+              "tournaments": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "catches",
+              "totalKg",
+              "tournaments"
+            ],
+            "additionalProperties": false
+          },
+          "blocked": {
+            "type": "boolean"
+          },
+          "countryCode": {
+            "type": "string"
+          },
+          "stickers": {
+            "type": "object",
+            "properties": {
+              "gold": {
+                "type": "number"
+              },
+              "silver": {
+                "type": "number"
+              },
+              "bronze": {
+                "type": "number"
+              },
+              "diamond": {
+                "type": "number"
+              },
+              "saltwater": {
+                "type": "number"
+              },
+              "freshwater": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "gold",
+              "silver",
+              "bronze",
+              "diamond",
+              "saltwater",
+              "freshwater"
+            ],
+            "additionalProperties": false
+          },
+          "bestCatch": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "speciesName": {
+                    "type": "string"
+                  },
+                  "lengthCm": {
+                    "type": "number"
+                  },
+                  "weightKg": {
+                    "type": "number"
+                  },
+                  "photoUrl": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "eventTitle": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "speciesName",
+                  "lengthCm",
+                  "weightKg",
+                  "photoUrl",
+                  "eventTitle"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "userId",
+          "displayName",
+          "avatarUrl",
+          "about",
+          "favoriteSpots",
+          "favoriteFish",
+          "equipment",
+          "sponsors",
+          "eventsJoined",
+          "isMe",
+          "isAdmin",
+          "staffRole",
+          "userCode",
+          "suspension",
+          "stats",
+          "blocked",
+          "countryCode",
+          "stickers",
+          "bestCatch"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getWallet",
+      "method": "GET",
+      "path": "/api/public/wallet",
+      "file": "src/routes/api/public/wallet.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "balance": {
+            "type": "number"
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "amount": {
+                  "type": "number"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "eventId": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "eventTitle": {
+                  "type": "string"
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                }
+              },
+              "required": [
+                "id",
+                "amount",
+                "reason",
+                "eventId",
+                "eventTitle",
+                "createdAt"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "balance",
+          "entries"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "joinEvent",
+      "method": "POST",
+      "path": "/api/public/events/$id/join",
+      "file": "src/routes/api/public/events.$id.join.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "locationName": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "anySpecies": {
+            "type": "boolean"
+          },
+          "hostId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "hostName": {
+            "type": "string"
+          },
+          "participantCount": {
+            "type": "number"
+          },
+          "prizePool": {
+            "type": "number"
+          },
+          "joined": {
+            "type": "boolean"
+          },
+          "ended": {
+            "type": "boolean"
+          },
+          "species": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "global",
+              "country",
+              "region",
+              "spot"
+            ]
+          },
+          "countryCode": {
+            "type": "string"
+          },
+          "regionName": {
+            "type": "string"
+          },
+          "water": {
+            "type": "string",
+            "enum": [
+              "any",
+              "freshwater",
+              "saltwater"
+            ]
+          },
+          "durationDays": {
+            "type": "number"
+          },
+          "started": {
+            "type": "boolean"
+          },
+          "anglersNeeded": {
+            "type": "number"
+          },
+          "settled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "description",
+          "locationName",
+          "latitude",
+          "longitude",
+          "startsAt",
+          "endsAt",
+          "anySpecies",
+          "hostId",
+          "hostName",
+          "participantCount",
+          "prizePool",
+          "joined",
+          "ended",
+          "species",
+          "scope",
+          "countryCode",
+          "regionName",
+          "water",
+          "durationDays",
+          "started",
+          "anglersNeeded",
+          "settled"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "leaveEvent",
+      "method": "DELETE",
+      "path": "/api/public/events/$id/join",
+      "file": "src/routes/api/public/events.$id.join.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "locationName": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "anySpecies": {
+            "type": "boolean"
+          },
+          "hostId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "hostName": {
+            "type": "string"
+          },
+          "participantCount": {
+            "type": "number"
+          },
+          "prizePool": {
+            "type": "number"
+          },
+          "joined": {
+            "type": "boolean"
+          },
+          "ended": {
+            "type": "boolean"
+          },
+          "species": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "global",
+              "country",
+              "region",
+              "spot"
+            ]
+          },
+          "countryCode": {
+            "type": "string"
+          },
+          "regionName": {
+            "type": "string"
+          },
+          "water": {
+            "type": "string",
+            "enum": [
+              "any",
+              "freshwater",
+              "saltwater"
+            ]
+          },
+          "durationDays": {
+            "type": "number"
+          },
+          "started": {
+            "type": "boolean"
+          },
+          "anglersNeeded": {
+            "type": "number"
+          },
+          "settled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "description",
+          "locationName",
+          "latitude",
+          "longitude",
+          "startsAt",
+          "endsAt",
+          "anySpecies",
+          "hostId",
+          "hostName",
+          "participantCount",
+          "prizePool",
+          "joined",
+          "ended",
+          "species",
+          "scope",
+          "countryCode",
+          "regionName",
+          "water",
+          "durationDays",
+          "started",
+          "anglersNeeded",
+          "settled"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listEvents",
+      "method": "GET",
+      "path": "/api/public/events",
+      "file": "src/routes/api/public/events.ts",
+      "public": true,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "locationName": {
+                  "type": "string"
+                },
+                "latitude": {
+                  "type": "number"
+                },
+                "longitude": {
+                  "type": "number"
+                },
+                "startsAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "endsAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "anySpecies": {
+                  "type": "boolean"
+                },
+                "hostId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "hostName": {
+                  "type": "string"
+                },
+                "participantCount": {
+                  "type": "number"
+                },
+                "prizePool": {
+                  "type": "number"
+                },
+                "joined": {
+                  "type": "boolean"
+                },
+                "ended": {
+                  "type": "boolean"
+                },
+                "species": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "scope": {
+                  "type": "string",
+                  "enum": [
+                    "global",
+                    "country",
+                    "region",
+                    "spot"
+                  ]
+                },
+                "countryCode": {
+                  "type": "string"
+                },
+                "regionName": {
+                  "type": "string"
+                },
+                "water": {
+                  "type": "string",
+                  "enum": [
+                    "any",
+                    "freshwater",
+                    "saltwater"
+                  ]
+                },
+                "durationDays": {
+                  "type": "number"
+                },
+                "started": {
+                  "type": "boolean"
+                },
+                "anglersNeeded": {
+                  "type": "number"
+                },
+                "settled": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "description",
+                "locationName",
+                "latitude",
+                "longitude",
+                "startsAt",
+                "endsAt",
+                "anySpecies",
+                "hostId",
+                "hostName",
+                "participantCount",
+                "prizePool",
+                "joined",
+                "ended",
+                "species",
+                "scope",
+                "countryCode",
+                "regionName",
+                "water",
+                "durationDays",
+                "started",
+                "anglersNeeded",
+                "settled"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "events"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listReports",
+      "method": "GET",
+      "path": "/api/public/moderation/reports",
+      "file": "src/routes/api/public/moderation.reports.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "reports": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "reportId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "reportCount": {
+                  "type": "number"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "reportedAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "eventId": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "eventTitle": {
+                  "type": "string"
+                },
+                "anglerId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "anglerName": {
+                  "type": "string"
+                },
+                "hostId": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "hostName": {
+                  "type": "string"
+                },
+                "speciesName": {
+                  "type": "string"
+                },
+                "lengthCm": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "weightKg": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "photoUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "proofUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "reportId",
+                "reportCount",
+                "reason",
+                "reportedAt",
+                "eventId",
+                "eventTitle",
+                "anglerId",
+                "anglerName",
+                "hostId",
+                "hostName",
+                "speciesName",
+                "lengthCm",
+                "weightKg",
+                "photoUrl",
+                "proofUrl"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "reports"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listSpecies",
+      "method": "GET",
+      "path": "/api/public/species",
+      "file": "src/routes/api/public/species.ts",
+      "public": true,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "species": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "scientificName": {
+                  "type": "string"
+                },
+                "water": {
+                  "type": "string"
+                },
+                "habitat": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "typicalLengthCm": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "typicalWeightKg": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "baitTips": {
+                  "type": "string"
+                },
+                "imageUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "scientificName",
+                "water",
+                "habitat",
+                "description",
+                "typicalLengthCm",
+                "typicalWeightKg",
+                "baitTips",
+                "imageUrl"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "species"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "reportCatch",
+      "method": "POST",
+      "path": "/api/public/reports",
+      "file": "src/routes/api/public/reports.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "catchId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "catchId",
+          "reason"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "reported": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "reported"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "reviewCatch",
+      "method": "POST",
+      "path": "/api/public/catches/$id/review",
+      "file": "src/routes/api/public/catches.$id.review.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "approve": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "approve"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "approved",
+              "rejected"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "submitCatch",
+      "method": "POST",
+      "path": "/api/public/events/$id/catches",
+      "file": "src/routes/api/public/events.$id.catches.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "speciesId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "speciesName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "lengthCm": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 2000
+          },
+          "weightKg": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 2000
+          },
+          "photoBase64": {
+            "type": "string",
+            "minLength": 100
+          },
+          "proofBase64": {
+            "type": "string",
+            "minLength": 100
+          }
+        },
+        "required": [
+          "id",
+          "speciesId",
+          "speciesName",
+          "lengthCm",
+          "weightKg",
+          "photoBase64",
+          "proofBase64"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "catchId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "catchId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "unblockUser",
+      "method": "DELETE",
+      "path": "/api/public/blocks",
+      "file": "src/routes/api/public/blocks.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "userId"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "blocked": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "blocked"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "updateMyProfile",
+      "method": "PUT",
+      "path": "/api/public/profile",
+      "file": "src/routes/api/public/profile.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "about": {
+            "type": "string",
+            "maxLength": 600
+          },
+          "favoriteSpots": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "favoriteFish": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "equipment": {
+            "type": "string",
+            "maxLength": 600
+          },
+          "sponsors": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "avatarBase64": {
+            "type": "string",
+            "minLength": 100
+          },
+          "countryCode": {
+            "type": "string",
+            "pattern": "^([A-Z]{2})?$"
+          }
+        },
+        "required": [
+          "displayName",
+          "about",
+          "favoriteSpots",
+          "favoriteFish",
+          "equipment",
+          "sponsors"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "about": {
+            "type": "string"
+          },
+          "favoriteSpots": {
+            "type": "string"
+          },
+          "favoriteFish": {
+            "type": "string"
+          },
+          "equipment": {
+            "type": "string"
+          },
+          "sponsors": {
+            "type": "string"
+          },
+          "eventsJoined": {
+            "type": "number"
+          },
+          "isMe": {
+            "type": "boolean"
+          },
+          "isAdmin": {
+            "type": "boolean"
+          },
+          "staffRole": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "admin",
+                  "moderator"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "userCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "suspension": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "until": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "until"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stats": {
+            "type": "object",
+            "properties": {
+              "catches": {
+                "type": "number"
+              },
+              "totalKg": {
+                "type": "number"
+              },
+              "tournaments": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "catches",
+              "totalKg",
+              "tournaments"
+            ],
+            "additionalProperties": false
+          },
+          "blocked": {
+            "type": "boolean"
+          },
+          "countryCode": {
+            "type": "string"
+          },
+          "stickers": {
+            "type": "object",
+            "properties": {
+              "gold": {
+                "type": "number"
+              },
+              "silver": {
+                "type": "number"
+              },
+              "bronze": {
+                "type": "number"
+              },
+              "diamond": {
+                "type": "number"
+              },
+              "saltwater": {
+                "type": "number"
+              },
+              "freshwater": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "gold",
+              "silver",
+              "bronze",
+              "diamond",
+              "saltwater",
+              "freshwater"
+            ],
+            "additionalProperties": false
+          },
+          "bestCatch": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "speciesName": {
+                    "type": "string"
+                  },
+                  "lengthCm": {
+                    "type": "number"
+                  },
+                  "weightKg": {
+                    "type": "number"
+                  },
+                  "photoUrl": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "eventTitle": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "speciesName",
+                  "lengthCm",
+                  "weightKg",
+                  "photoUrl",
+                  "eventTitle"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "userId",
+          "displayName",
+          "avatarUrl",
+          "about",
+          "favoriteSpots",
+          "favoriteFish",
+          "equipment",
+          "sponsors",
+          "eventsJoined",
+          "isMe",
+          "isAdmin",
+          "staffRole",
+          "userCode",
+          "suspension",
+          "stats",
+          "blocked",
+          "countryCode",
+          "stickers",
+          "bestCatch"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "sources": {
+    "expo/lib/lovable-api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
+    "src/integrations/auth/setup.ts": "sha256:8c1ecff62a37f38631cc2e2a6e571e2d106c6408a867cb5b00f0759ae98fe3de",
+    "src/integrations/supabase/client.server.ts": "sha256:3444e5874a85b81c8eaacb6522d3b71ab4e72e22a589fbe51e7de0b1b3e264c3",
+    "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
+    "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
+    "src/lib/api-schemas/fishing.ts": "sha256:ce38dc95e7e3ab21792030cb82413f6809c0adc71f9332dc71d1753c3db89549",
+    "src/lib/baitcoin.ts": "sha256:7a95f37654e179a05a1a669f07dee69d3f309ac856bdefc757fe6a3e6c3d5abe",
+    "src/lib/fishing.server.ts": "sha256:42ab208ff4cd386300812a848f3a7fd34e3a1dc9b69ee818e339b30546e650fa",
+    "src/lib/lovable-auth-api.server.ts": "sha256:bd521db00ca8bf8fa889a4535dd45f6009f5f748d2a21471807f9218712070f8",
+    "src/lib/moderation.ts": "sha256:f6b0896d7995f265d51012c25c57562dbe10d8d228d81d2c298643a65a76f8ac",
+    "src/lib/photo-kind.ts": "sha256:9d42168334894dbd4094423ac670b989fa3b6ff38ef1461be83e958e9a0327ef",
+    "src/lib/reports.server.ts": "sha256:f8dac52ee7ac36593649fd4b67a4b48617a4c501d934f881257f96ed3e0742d3",
+    "src/routes/api/public/admin.accounts.ts": "sha256:95f6369ac1e859d746ee947abee3c35689f4c23b267aeaa7f0f8c12389fc4ef8",
+    "src/routes/api/public/admin.overview.ts": "sha256:5ca6328985ddefec110c66cbfdd1dad303132edb8c2a414db59fd42d46c780d3",
+    "src/routes/api/public/blocks.ts": "sha256:22e8d07b5b67028ac21d1624d5432408a82f198633e39b651687b8ccb1671f81",
+    "src/routes/api/public/catches.$id.review.ts": "sha256:8f8626eeda89acd1254f4b604bc8e0f6fc963a646e267c40c05983c644b9b82b",
+    "src/routes/api/public/events.$id.catches.ts": "sha256:33775ce460c5346766466a84fba4fe14328093193b6d41cc41ab9c04e0daf9d4",
+    "src/routes/api/public/events.$id.join.ts": "sha256:42484d3e727176da5252cd28135ca24d2ddab8d10570e68d33c735a9493e955d",
+    "src/routes/api/public/events.$id.ts": "sha256:330a5acffdc676bf04807811457706ded4288dc3ebee20e8eef853532df7ceda",
+    "src/routes/api/public/events.ts": "sha256:b1521aa29018fe10ca39e4159012431de591cb0d73aee2d66c2939c6e7f341fe",
+    "src/routes/api/public/leaderboard.ts": "sha256:19c216eb698c89ae6dc9e09d54c640c5a0c69fea50e45f6f4f44887ac5a439ff",
+    "src/routes/api/public/moderation.reports.ts": "sha256:cbed66a3efd95d495c88a88bd9c0bf7934d6d460d050e9cc51f627919c15fae2",
+    "src/routes/api/public/profile.ts": "sha256:f9e5705b216b4df7c302e24545fe595108b4c11eac8081669413d02a41380b08",
+    "src/routes/api/public/profiles.$id.ts": "sha256:e05170a507a7f9e36b9ecff444a689a315cfbdc9ac98eaa1de239839ae47d2a2",
+    "src/routes/api/public/reports.ts": "sha256:0267aa1e49236f9ef246e747bbb505d7675093d4b85abaafb3f4723b7846ccb8",
+    "src/routes/api/public/species.ts": "sha256:edafb9c438df38e0a8ab0d1a7a8fb0ae32a9a30d80778b1fbe5658f2fc4deb05",
+    "src/routes/api/public/version.ts": "sha256:9e6b533b0f177cd0b45672d980691207ab4373b074d49f6cd377fa90dff88f9f",
+    "src/routes/api/public/wallet.ts": "sha256:1aaa895c33ccc900e4940aaccf8abe33e6e180dcd8a31c45145d37d09199c6f0"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798547385659,
+      "tag": "0000_create_fishing_app",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798548176250,
+      "tag": "0001_lock_down_direct_reads",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798548946316,
+      "tag": "0002_event_rules_leaderboard_wallet",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798549245852,
+      "tag": "0003_winner_badges",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798550036138,
+      "tag": "0004_events_signed_in_reads",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798550552332,
+      "tag": "0005_bind_photos_and_reports_to_owner",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798552386212,
+      "tag": "0006_host_approval_bans_stats",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798553519624,
+      "tag": "0007_close_report_and_suspension_gaps",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798556033419,
+      "tag": "0008_admin_accounts_and_user_ids",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798556194826,
+      "tag": "0009_moderators_review_and_suspend",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798557385379,
+      "tag": "0010_lock_photos_and_timestamps",
+      "breakpoints": true
+    }
+  ]
+}
